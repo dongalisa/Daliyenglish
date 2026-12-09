@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>每日英语 · 300核心词汇</title>
+<style>
+:root{
+  --bg:#0f1420; --card:#1a2233; --card2:#222c42; --accent:#4f8cff; --accent2:#7c5cff;
+  --good:#2ecc71; --warn:#f39c12; --text:#e8ecf4; --muted:#9aa5bd; --border:#2c3752;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:linear-gradient(135deg,#0f1420,#141b2d);color:var(--text);min-height:100vh;padding:20px;padding-bottom:60px;}
+.wrap{max-width:960px;margin:0 auto}
+header{text-align:center;padding:24px 0 12px}
+header h1{font-size:28px;background:linear-gradient(90deg,#4f8cff,#7c5cff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+header p{color:var(--muted);margin-top:6px;font-size:14px}
+.stats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px 20px;text-align:center;min-width:110px}
+.stat .num{font-size:24px;font-weight:700;color:var(--accent)}
+.stat .lbl{font-size:12px;color:var(--muted);margin-top:2px}
+.tabs{display:flex;gap:8px;justify-content:center;margin:18px 0;flex-wrap:wrap}
+.tab{background:var(--card);border:1px solid var(--border);color:var(--muted);padding:10px 22px;border-radius:999px;cursor:pointer;font-size:14px;transition:.2s}
+.tab.active{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;border-color:transparent}
+.tab .badge{background:rgba(255,255,255,.2);border-radius:999px;padding:1px 8px;margin-left:6px;font-size:12px}
+.word-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px 20px;margin-bottom:14px;animation:fadeIn .4s ease;position:relative}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.word-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.word{font-size:28px;font-weight:800;letter-spacing:.5px}
+.phonetic{color:var(--muted);font-size:16px}
+.speak-btn{background:rgba(79,140,255,.15);border:1px solid var(--accent);color:var(--accent);border-radius:999px;padding:4px 14px;cursor:pointer;font-size:14px;transition:.2s}
+.speak-btn:hover{background:var(--accent);color:#fff}
+.tag{font-size:11px;padding:3px 10px;border-radius:999px;font-weight:600}
+.tag-cet6{background:rgba(46,204,113,.15);color:var(--good);border:1px solid rgba(46,204,113,.4)}
+.tag-ky{background:rgba(243,156,18,.15);color:var(--warn);border:1px solid rgba(243,156,18,.4)}
+.tag-both{background:rgba(124,92,255,.15);color:#b39dff;border:1px solid rgba(124,92,255,.4)}
+.meanings{margin:12px 0 4px}
+.meaning{display:flex;align-items:flex-start;gap:8px;padding:8px 0;border-bottom:1px dashed var(--border);font-size:16px;line-height:1.6}
+.meaning:last-child{border-bottom:none}
+.pos{color:var(--accent2);font-weight:700;min-width:40px}
+.freq{font-size:11px;padding:2px 8px;border-radius:999px;margin-left:auto;white-space:nowrap}
+.freq-high{background:rgba(46,204,113,.2);color:var(--good)}
+.freq-mid{background:rgba(243,156,18,.2);color:var(--warn)}
+.freq-low{background:rgba(154,165,189,.2);color:var(--muted)}
+.usage-box{margin-top:10px;background:rgba(79,140,255,.1);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;padding:10px 14px;font-size:14px;line-height:1.7;color:#e0ebff}
+.usage-box b{color:var(--accent)}
+.example{margin-top:10px;background:var(--card2);border-radius:10px;padding:12px 14px;font-size:15px;line-height:1.7}
+.example .en{color:#cfe0ff}
+.example .cn{color:var(--muted);margin-top:4px}
+.memory-tip{margin-top:10px;background:rgba(46,204,113,.08);border-left:3px solid var(--good);border-radius:0 10px 10px 0;padding:10px 14px;font-size:14px;line-height:1.7;color:#d5f5e3}
+.memory-tip b{color:var(--good)}
+.notes-box{margin-top:12px;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px}
+.notes-box label{font-size:12px;color:var(--muted);display:block;margin-bottom:6px}
+.notes-box textarea{width:100%;background:transparent;border:none;color:var(--text);font-size:15px;resize:vertical;min-height:60px;outline:none;font-family:inherit;line-height:1.5}
+.card-actions{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap}
+.btn{border:none;border-radius:10px;padding:12px 18px;cursor:pointer;font-size:15px;font-weight:600;transition:.2s;flex:1;min-width:120px}
+.btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff}
+.btn-good{background:rgba(46,204,113,.15);color:var(--good);border:1px solid rgba(46,204,113,.4)}
+.btn-bad{background:rgba(231,76,60,.15);color:#e74c3c;border:1px solid rgba(231,76,60,.4)}
+.empty{text-align:center;color:var(--muted);padding:40px 0;font-size:15px}
+.footer-hint{text-align:center;color:var(--muted);font-size:12px;margin:24px 0}
+.action-links{display:flex;justify-content:center;gap:16px;margin-top:10px;flex-wrap:wrap}
+.action-links span{color:var(--muted);font-size:13px;cursor:pointer;padding:6px 12px;border-radius:6px;background:var(--card);border:1px solid var(--border);transition:.2s}
+.action-links span:hover{color:var(--text);border-color:var(--accent)}
+@media(max-width:600px){.word{font-size:24px}.stat{min-width:90px;padding:10px 12px}.btn{min-width:100%;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>📚 每日英语词汇训练营</h1>
+  <p>300核心词库 · 每日10词 · 乱序推送 · 艾宾浩斯复习</p>
+</header>
+
+<div class="stats">
+  <div class="stat"><div class="num" id="statLearned">0</div><div class="lbl">已学单词</div></div>
+  <div class="stat"><div class="num" id="statDue">0</div><div class="lbl">今日待复习</div></div>
+  <div class="stat"><div class="num" id="statNew">10</div><div class="lbl">今日剩余新词</div></div>
+</div>
+
+<div class="tabs">
+  <div class="tab active" data-tab="today" onclick="switchTab('today')">🎯 今日学习</div>
+  <div class="tab" data-tab="review" onclick="switchTab('review')">🔁 复习 <span class="badge" id="dueBadge">0</span></div>
+  <div class="tab" data-tab="all" onclick="switchTab('all')">📖 词库</div>
+</div>
+
+<div id="content"></div>
+
+<div class="footer-hint">
+  <div class="action-links">
+    <span onclick="exportNotes('txt')">📥 导出笔记 (.txt)</span>
+    <span onclick="exportNotes('md')">📥 导出笔记 (.md)</span>
+    <span onclick="resetAll()">🗑️ 重置进度</span>
+  </div>
+</div>
+</div>
+
+<script>
+// ================= 300 核心词汇词库 =================
+const WORDS = [
+{w:"abandon",ph:"/əˈbændən/",type:"both",meanings:[{pos:"v.",def:"放弃；抛弃",freq:"high"},{pos:"n.",def:"放任",freq:"low"}],usage:"abandon oneself to 沉溺于；abandon doing sth 放弃做某事",ex:"He abandoned his plan to study abroad.",cn:"他放弃了出国留学的计划。",tip:"谐音“饿搬盾”：饿了连盾牌都搬不动，只好<b>放弃</b>。"},
+{w:"accommodate",ph:"/əˈkɒmədeɪt/",type:"both",meanings:[{pos:"v.",def:"容纳；提供住宿",freq:"high"},{pos:"v.",def:"适应",freq:"mid"}],usage:"accommodate sb with sth 为某人提供某物",ex:"The hotel can accommodate up to 500 guests.",cn:"这家酒店最多可容纳500位客人。",tip:"ac(加强)+com(共同)+mod(方式)+ate：调整到共同的方式→<b>适应</b>。"},
+{w:"accumulate",ph:"/əˈkjuːmjəleɪt/",type:"both",meanings:[{pos:"v.",def:"积累；积聚",freq:"high"}],usage:"accumulate wealth 积累财富",ex:"Wealth tends to accumulate in the hands of a few.",cn:"财富往往积聚在少数人手中。",tip:"ac+cumul(堆积)+ate：越堆越多→<b>积累</b>。"},
+{w:"acknowledge",ph:"/əkˈnɒlɪdʒ/",type:"both",meanings:[{pos:"v.",def:"承认；认可",freq:"high"}],usage:"acknowledge doing sth 承认做过某事",ex:"He acknowledged that he had made a mistake.",cn:"他承认自己犯了一个错误。",tip:"ac+knowledge(知道)：公开让大家知道→<b>承认</b>。"},
+{w:"acquaint",ph:"/əˈkweɪnt/",type:"both",meanings:[{pos:"v.",def:"使熟悉；使了解",freq:"high"}],usage:"be acquainted with 熟悉、了解",ex:"Please acquaint me with the facts.",cn:"请让我了解实情。",tip:"词根 quain(t)=know(知道)：<b>熟悉</b>。"},
+{w:"acute",ph:"/əˈkjuːt/",type:"both",meanings:[{pos:"adj.",def:"严重的；急性的；敏锐的",freq:"high"}],usage:"acute pain 剧痛；acute shortage 严重短缺",ex:"There is an acute shortage of water.",cn:"水资源严重短缺。",tip:"a+cut(切)：切得很深→<b>剧烈的</b>。"},
+{w:"adhere",ph:"/ədˈhɪə/",type:"both",meanings:[{pos:"v.",def:"坚持；遵守",freq:"high"}],usage:"adhere to 坚持、遵守",ex:"We must adhere to the rules.",cn:"我们必须遵守规则。",tip:"ad(向)+her(黏)+e：黏在上面→<b>坚持</b>。"},
+{w:"adjacent",ph:"/əˈdʒeɪsnt/",type:"both",meanings:[{pos:"adj.",def:"邻近的；毗连的",freq:"high"}],usage:"be adjacent to 与...相邻",ex:"The building adjacent to the library is our lab.",cn:"图书馆旁边的建筑是我们的实验室。",tip:"ad(向)+jac(扔)+ent：能扔到旁边→<b>相邻的</b>。"},
+{w:"adverse",ph:"/ˈædvɜːs/",type:"both",meanings:[{pos:"adj.",def:"不利的；有害的",freq:"high"}],usage:"adverse effect 不利影响",ex:"The project was delayed by adverse weather.",cn:"项目因恶劣天气延误。",tip:"ad(向)+vers(转)：转向反方向→<b>不利的</b>。"},
+{w:"advocate",ph:"/ˈædvəkeɪt/",type:"both",meanings:[{pos:"v.",def:"提倡；主张",freq:"high"},{pos:"n.",def:"拥护者",freq:"mid"}],usage:"advocate doing sth 主张做某事",ex:"Many experts advocate reducing the burden.",cn:"许多专家主张减负。",tip:"ad+voc(喊)+ate：大声呼吁→<b>提倡</b>。"},
+{w:"aesthetic",ph:"/iːsˈθetɪk/",type:"ky",meanings:[{pos:"adj.",def:"美学的；审美的",freq:"high"}],usage:"aesthetic value 美学价值",ex:"The building has great aesthetic value.",cn:"这座建筑有很高的美学价值。",tip:"aesthet(感觉)+ic：关于感觉的→<b>美学的</b>。"},
+{w:"affiliate",ph:"/əˈfɪlieɪt/",type:"ky",meanings:[{pos:"v.",def:"使隶属；加入",freq:"high"}],usage:"be affiliated with 附属于",ex:"The hospital is affiliated with the university.",cn:"这家医院附属于那所大学。",tip:"af+fili(儿子)+ate：认作儿子→<b>隶属</b>。"},
+{w:"aggravate",ph:"/ˈæɡrəveɪt/",type:"ky",meanings:[{pos:"v.",def:"加重；恶化",freq:"high"}],usage:"aggravate the situation 使情况恶化",ex:"His words aggravated the situation.",cn:"他的话使局势恶化。",tip:"ag+grav(重)+ate：使变重→<b>加重</b>。"},
+{w:"agitate",ph:"/ˈædʒɪteɪt/",type:"ky",meanings:[{pos:"v.",def:"煽动；搅动",freq:"high"}],usage:"agitate for/against 鼓动支持/反对",ex:"The workers agitated for better pay.",cn:"工人们鼓动要求提高工资。",tip:"ag(做)+itate(反复)：反复做→<b>煽动</b>。"},
+{w:"alleviate",ph:"/əˈliːvieɪt/",type:"both",meanings:[{pos:"v.",def:"减轻；缓和",freq:"high"}],usage:"alleviate pain 减轻痛苦",ex:"The medicine alleviated his headache.",cn:"这药减轻了他的头痛。",tip:"al+lev(轻)+iate：使变轻→<b>减轻</b>。"},
+{w:"allocate",ph:"/ˈæləkeɪt/",type:"both",meanings:[{pos:"v.",def:"分配；拨出",freq:"high"}],usage:"allocate resources 分配资源",ex:"The government allocated funds for education.",cn:"政府拨款用于教育。",tip:"al+loc(地方)+ate：放到各地→<b>分配</b>。"},
+{w:"alter",ph:"/ˈɔːltə/",type:"both",meanings:[{pos:"v.",def:"改变；修改",freq:"high"}],usage:"alter one's mind 改变主意",ex:"Nothing can alter the fact.",cn:"任何事都无法改变事实。",tip:"变成其他的→<b>改变</b>。"},
+{w:"ambiguous",ph:"/æmˈbɪɡjuəs/",type:"both",meanings:[{pos:"adj.",def:"模棱两可的；含糊的",freq:"high"}],usage:"an ambiguous answer 含糊的回答",ex:"The wording of the agreement is ambiguous.",cn:"协议的措辞含糊不清。",tip:"ambi(两边)+gu(走)：两边走→<b>含糊的</b>。"},
+{w:"amplify",ph:"/ˈæmplɪfaɪ/",type:"both",meanings:[{pos:"v.",def:"放大；增强",freq:"high"}],usage:"amplify the sound 放大声音",ex:"The microphone amplifies the voice.",cn:"麦克风放大了声音。",tip:"ampl(大)+ify(使)：使变大→<b>放大</b>。"},
+{w:"analogy",ph:"/əˈnælədʒi/",type:"both",meanings:[{pos:"n.",def:"类比；相似",freq:"high"}],usage:"by analogy 通过类推",ex:"He drew an analogy between the heart and a pump.",cn:"他把心脏比作泵。",tip:"ana(按照)+log(说)+y：按照...说→<b>类比</b>。"},
+{w:"anticipate",ph:"/ænˈtɪsɪpeɪt/",type:"both",meanings:[{pos:"v.",def:"预期；预料",freq:"high"}],usage:"anticipate doing sth 预期做某事",ex:"We anticipate a rise in prices.",cn:"我们预计物价会上涨。",tip:"anti(前)+cip(拿)+ate：提前拿→<b>预料</b>。"},
+{w:"apparent",ph:"/əˈpærənt/",type:"both",meanings:[{pos:"adj.",def:"明显的；表面上的",freq:"high"}],usage:"it is apparent that 显然",ex:"It was apparent that she was unhappy.",cn:"显然她不高兴。",tip:"ap+par(出现)+ent：出现在眼前→<b>明显的</b>。"},
+{w:"appeal",ph:"/əˈpiːl/",type:"both",meanings:[{pos:"v.",def:"呼吁；吸引",freq:"high"},{pos:"n.",def:"上诉",freq:"mid"}],usage:"appeal to sb 吸引某人",ex:"The design appeals to young people.",cn:"这个设计吸引年轻人。",tip:"ap+peal(拉)：拉人心→<b>吸引</b>。"},
+{w:"appraisal",ph:"/əˈpreɪzl/",type:"ky",meanings:[{pos:"n.",def:"评估；估价",freq:"high"}],usage:"performance appraisal 绩效评估",ex:"The company conducts an annual appraisal.",cn:"公司每年进行评估。",tip:"ap+prais(价格)+al：定价→<b>评估</b>。"},
+{w:"arbitrary",ph:"/ˈɑːbɪtrəri/",type:"ky",meanings:[{pos:"adj.",def:"任意的；专横的",freq:"high"}],usage:"an arbitrary decision 武断的决定",ex:"The choice of candidates was quite arbitrary.",cn:"候选人的选择相当随意。",tip:"arbitr(裁决)+ary：凭个人裁决→<b>专横的</b>。"},
+{w:"articulate",ph:"/ɑːˈtɪkjuleɪt/",type:"ky",meanings:[{pos:"v.",def:"清楚地表达",freq:"high"}],usage:"articulate one's ideas 表达想法",ex:"She articulated her thoughts clearly.",cn:"她清晰地表达了想法。",tip:"articul(关节)+ate：像关节一样连接→<b>清晰地表达</b>。"},
+{w:"ascend",ph:"/əˈsend/",type:"both",meanings:[{pos:"v.",def:"上升；攀登",freq:"high"}],usage:"ascend the stairs 上楼",ex:"The smoke ascended into the sky.",cn:"烟雾升上天空。",tip:"a+scend(爬)：向上爬→<b>上升</b>。"},
+{w:"assert",ph:"/əˈsɜːt/",type:"both",meanings:[{pos:"v.",def:"断言；维护",freq:"high"}],usage:"assert oneself 坚持自己的权利",ex:"He asserted that he was innocent.",cn:"他坚称自己无罪。",tip:"as+sert(插入)：坚决插入观点→<b>断言</b>。"},
+{w:"assess",ph:"/əˈses/",type:"both",meanings:[{pos:"v.",def:"评估；评价",freq:"high"}],usage:"assess the damage 评估损失",ex:"We need to assess the impact.",cn:"我们需要评估影响。",tip:"as+sess(坐)：坐在旁边定税→<b>评估</b>。"},
+{w:"asset",ph:"/ˈæset/",type:"both",meanings:[{pos:"n.",def:"资产；优点",freq:"high"}],usage:"fixed assets 固定资产",ex:"Patience is a great asset.",cn:"耐心是一大优点。",tip:"as+set(足够)：足够的东西→<b>资产</b>。"},
+{w:"assimilate",ph:"/əˈsɪməleɪt/",type:"both",meanings:[{pos:"v.",def:"吸收；同化",freq:"high"}],usage:"assimilate into 融入",ex:"It takes time to assimilate new ideas.",cn:"吸收新思想需要时间。",tip:"as+simil(相同)+ate：使相同→<b>同化</b>。"},
+{w:"attribute",ph:"/əˈtrɪbjuːt/",type:"both",meanings:[{pos:"v.",def:"归因于",freq:"high"},{pos:"n.",def:"属性",freq:"mid"}],usage:"attribute A to B 把A归因于B",ex:"She attributes her success to hard work.",cn:"她把成功归因于努力。",tip:"at+tribut(给)：给原因→<b>归因于</b>。"},
+{w:"authentic",ph:"/ɔːˈθentɪk/",type:"both",meanings:[{pos:"adj.",def:"真实的；可靠的",freq:"high"}],usage:"authentic information 可靠信息",ex:"Is this an authentic painting?",cn:"这是真迹吗？",tip:"authent(作者)+ic：作者本人的→<b>真实的</b>。"},
+{w:"autonomy",ph:"/ɔːˈtɒnəmi/",type:"ky",meanings:[{pos:"n.",def:"自治；自主权",freq:"high"}],usage:"regional autonomy 区域自治",ex:"The region has high autonomy.",cn:"该地区享有高度自治权。",tip:"auto(自己)+nom(法律)：自己管自己→<b>自治</b>。"},
+{w:"avert",ph:"/əˈvɜːt/",type:"ky",meanings:[{pos:"v.",def:"避免；转移",freq:"high"}],usage:"avert a crisis 避免危机",ex:"Quick action averted a disaster.",cn:"迅速行动避免了灾难。",tip:"a+vert(转)：转开→<b>避免</b>。"},
+{w:"bias",ph:"/ˈbaɪəs/",type:"both",meanings:[{pos:"n.",def:"偏见；偏向",freq:"high"}],usage:"gender bias 性别偏见",ex:"The report shows a bias against women.",cn:"报告显示出对女性的偏见。",tip:"bi(二)+as：分两边→<b>偏见</b>。"},
+{w:"boost",ph:"/buːst/",type:"both",meanings:[{pos:"v.",def:"促进；提高",freq:"high"}],usage:"boost confidence 增强信心",ex:"The win boosted the team's morale.",cn:"这场胜利鼓舞了士气。",tip:"推一把→<b>促进</b>。"},
+{w:"breach",ph:"/briːtʃ/",type:"ky",meanings:[{pos:"n.",def:"违背；破坏",freq:"high"}],usage:"breach of contract 违约",ex:"This is a breach of the rules.",cn:"这违反了规则。",tip:"同 break(打破)→<b>违背</b>。"},
+{w:"campaign",ph:"/kæmˈpeɪn/",type:"both",meanings:[{pos:"n.",def:"运动；战役",freq:"high"}],usage:"launch a campaign 发起运动",ex:"They launched a campaign against smoking.",cn:"他们发起了反吸烟运动。",tip:"camp(营地)+aign：在营地打仗→<b>战役</b>。"},
+{w:"candidate",ph:"/ˈkændɪdət/",type:"both",meanings:[{pos:"n.",def:"候选人；申请人",freq:"high"}],usage:"a candidate for 候选人",ex:"He is a candidate for the position.",cn:"他是这个职位的候选人。",tip:"cand(白)+idate：穿白袍的人→<b>候选人</b>。"},
+{w:"casual",ph:"/ˈkæʒuəl/",type:"both",meanings:[{pos:"adj.",def:"随意的；休闲的",freq:"high"}],usage:"casual clothes 休闲服",ex:"He wore casual clothes.",cn:"他穿着休闲服。",tip:"cas(落下)+ual：偶然落下的→<b>随意的</b>。"},
+{w:"cease",ph:"/siːs/",type:"both",meanings:[{pos:"v.",def:"停止；终止",freq:"high"}],usage:"cease to do sth 停止做某事",ex:"The company ceased production.",cn:"公司停止了生产。",tip:"同 stop→<b>停止</b>。"},
+{w:"chronic",ph:"/ˈkrɒnɪk/",type:"both",meanings:[{pos:"adj.",def:"慢性的；长期的",freq:"high"}],usage:"chronic disease 慢性病",ex:"He suffers from chronic back pain.",cn:"他患有慢性背痛。",tip:"chron(时间)+ic：时间长→<b>慢性的</b>。"},
+{w:"cite",ph:"/saɪt/",type:"both",meanings:[{pos:"v.",def:"引用；引证",freq:"high"}],usage:"cite an example 举例",ex:"The lawyer cited a previous case.",cn:"律师引用了之前的案例。",tip:"同 sight(看)：看到就说→<b>引用</b>。"},
+{w:"clarify",ph:"/ˈklærəfaɪ/",type:"both",meanings:[{pos:"v.",def:"澄清；阐明",freq:"high"}],usage:"clarify the situation 澄清情况",ex:"Could you clarify your point?",cn:"你能澄清一下你的观点吗？",tip:"clar(清楚)+ify(使)：使清楚→<b>澄清</b>。"},
+{w:"coherent",ph:"/kəʊˈhɪərənt/",type:"both",meanings:[{pos:"adj.",def:"连贯的；一致的",freq:"high"}],usage:"a coherent argument 连贯的论点",ex:"She gave a coherent account.",cn:"她做了条理清晰的描述。",tip:"co+her(黏)+ent：黏在一起→<b>连贯的</b>。"},
+{w:"coincide",ph:"/ˌkəʊɪnˈsaɪd/",type:"both",meanings:[{pos:"v.",def:"同时发生；巧合",freq:"high"}],usage:"coincide with 与...一致",ex:"My birthday coincides with a holiday.",cn:"我的生日恰逢假日。",tip:"co+in+cid(落)：同时落下→<b>巧合</b>。"},
+{w:"collaborate",ph:"/kəˈlæbəreɪt/",type:"both",meanings:[{pos:"v.",def:"合作；协作",freq:"high"}],usage:"collaborate with sb 与某人合作",ex:"The two teams collaborated on the project.",cn:"两个团队在项目上合作。",tip:"col+labor(劳动)：一起干活→<b>合作</b>。"},
+{w:"collapse",ph:"/kəˈlæps/",type:"both",meanings:[{pos:"v.",def:"倒塌；崩溃",freq:"high"}],usage:"economic collapse 经济崩溃",ex:"The bridge collapsed.",cn:"桥塌了。",tip:"col+laps(滑)：滑到底→<b>崩溃</b>。"},
+{w:"commence",ph:"/kəˈmens/",type:"both",meanings:[{pos:"v.",def:"开始；着手",freq:"high"}],usage:"commence with 以...开始",ex:"The meeting will commence at 9 AM.",cn:"会议将于上午9点开始。",tip:"com+mence(开始)→<b>开始</b>。"},
+{w:"compensate",ph:"/ˈkɒmpenseɪt/",type:"both",meanings:[{pos:"v.",def:"补偿；弥补",freq:"high"}],usage:"compensate for 弥补",ex:"Nothing can compensate for the loss.",cn:"什么都无法弥补损失。",tip:"com+pens(支付)：一起支付→<b>补偿</b>。"},
+{w:"competent",ph:"/ˈkɒmpɪtənt/",type:"both",meanings:[{pos:"adj.",def:"胜任的；有能力的",freq:"high"}],usage:"be competent for 胜任",ex:"She is competent for the job.",cn:"她能胜任这份工作。",tip:"com+pet(追求)+ent：能追求到底→<b>胜任的</b>。"},
+{w:"comprehensive",ph:"/ˌkɒmprɪˈhensɪv/",type:"both",meanings:[{pos:"adj.",def:"综合的；全面的",freq:"high"}],usage:"comprehensive analysis 全面分析",ex:"We need a comprehensive plan.",cn:"我们需要全面的计划。",tip:"com+prehens(抓住)+ive：全抓住→<b>全面的</b>。"},
+{w:"comprise",ph:"/kəmˈpraɪz/",type:"both",meanings:[{pos:"v.",def:"包含；组成",freq:"high"}],usage:"be comprised of 由...组成",ex:"The committee comprises ten members.",cn:"委员会由十名成员组成。",tip:"com+pris(抓)：抓在一起→<b>包含</b>。"},
+{w:"conceive",ph:"/kənˈsiːv/",type:"both",meanings:[{pos:"v.",def:"设想；构思",freq:"high"}],usage:"conceive of 想象",ex:"I can't conceive of living without music.",cn:"我无法想象没有音乐的生活。",tip:"con+ceive(拿)：把想法拿来→<b>构思</b>。"},
+{w:"condemn",ph:"/kənˈdem/",type:"both",meanings:[{pos:"v.",def:"谴责；判刑",freq:"high"}],usage:"condemn sb for sth 谴责某人",ex:"The government condemned the violence.",cn:"政府谴责了暴力。",tip:"con+demn(损害)：强烈指责→<b>谴责</b>。"},
+{w:"confine",ph:"/kənˈfaɪn/",type:"both",meanings:[{pos:"v.",def:"限制；禁闭",freq:"high"}],usage:"be confined to 局限于",ex:"Please confine your remarks to the topic.",cn:"请把发言限制在话题内。",tip:"con+fin(边界)+e：定在边界内→<b>限制</b>。"},
+{w:"conform",ph:"/kənˈfɔːm/",type:"both",meanings:[{pos:"v.",def:"符合；遵守",freq:"high"}],usage:"conform to 遵守、符合",ex:"All products must conform to standards.",cn:"所有产品必须符合标准。",tip:"con+form(形状)：形状相同→<b>符合</b>。"},
+{w:"consensus",ph:"/kənˈsensəs/",type:"both",meanings:[{pos:"n.",def:"共识；一致同意",freq:"high"}],usage:"reach a consensus 达成共识",ex:"They reached a consensus on the issue.",cn:"他们就问题达成了共识。",tip:"con+sens(感觉)：感觉相同→<b>共识</b>。"},
+{w:"conserve",ph:"/kənˈsɜːv/",type:"both",meanings:[{pos:"v.",def:"保护；节约",freq:"high"}],usage:"conserve energy 节约能源",ex:"We must conserve our resources.",cn:"我们必须保护资源。",tip:"con+serv(保存)：全部保存→<b>保护</b>。"},
+{w:"constitute",ph:"/ˈkɒnstɪtjuːt/",type:"both",meanings:[{pos:"v.",def:"构成；组成",freq:"high"}],usage:"constitute a threat 构成威胁",ex:"Women constitute 50% of the workforce.",cn:"女性构成了劳动力的50%。",tip:"con+stitut(站立)：站在一起→<b>构成</b>。"},
+{w:"contaminate",ph:"/kənˈtæmɪneɪt/",type:"both",meanings:[{pos:"v.",def:"污染；弄脏",freq:"high"}],usage:"contaminate the water 污染水源",ex:"The river was contaminated by waste.",cn:"河流被废料污染了。",tip:"con+tamin(接触)：接触到一起→<b>污染</b>。"},
+{w:"contemplate",ph:"/ˈkɒntəmpleɪt/",type:"ky",meanings:[{pos:"v.",def:"沉思；考虑",freq:"high"}],usage:"contemplate doing sth 考虑做某事",ex:"She contemplated moving to another city.",cn:"她考虑过搬家。",tip:"con+templ(庙)+ate：在庙里想事→<b>沉思</b>。"},
+{w:"controversial",ph:"/ˌkɒntrəˈvɜːʃl/",type:"both",meanings:[{pos:"adj.",def:"有争议的",freq:"high"}],usage:"a controversial issue 有争议的问题",ex:"Abortion is a highly controversial topic.",cn:"堕胎是极具争议的话题。",tip:"contro(相反)+vers(转)+ial：意见相反→<b>有争议的</b>。"},
+{w:"convert",ph:"/kənˈvɜːt/",type:"both",meanings:[{pos:"v.",def:"转变；转换",freq:"high"}],usage:"convert A into B 把A转化成B",ex:"They converted the barn into a house.",cn:"他们把谷仓改造成了房子。",tip:"con+vert(转)：转过来→<b>转变</b>。"},
+{w:"cooperate",ph:"/kəʊˈɒpəreɪt/",type:"both",meanings:[{pos:"v.",def:"合作；配合",freq:"high"}],usage:"cooperate with sb 与某人合作",ex:"The two companies agreed to cooperate.",cn:"两家公司同意合作。",tip:"co+oper(工作)+ate：一起工作→<b>合作</b>。"},
+{w:"correlate",ph:"/ˈkɒrəleɪt/",type:"both",meanings:[{pos:"v.",def:"相互关联",freq:"high"}],usage:"correlate with 与...相关",ex:"Smoking correlates with lung cancer.",cn:"吸烟与肺癌有关。",tip:"cor+relate(联系)：相互联系→<b>相关</b>。"},
+{w:"corrupt",ph:"/kəˈrʌpt/",type:"both",meanings:[{pos:"adj.",def:"腐败的",freq:"high"}],usage:"corrupt officials 腐败官员",ex:"The government is fighting corrupt officials.",cn:"政府正在打击腐败官员。",tip:"cor+rupt(断裂)：道德断裂→<b>腐败的</b>。"},
+{w:"counterpart",ph:"/ˈkaʊntəpɑːt/",type:"ky",meanings:[{pos:"n.",def:"对应的人或物",freq:"high"}],usage:"a counterpart of ...的对应物",ex:"The US president met his French counterpart.",cn:"美国总统会见了法国总统。",tip:"counter(对应)+part(部分)→<b>对应物</b>。"},
+{w:"credible",ph:"/ˈkredəbl/",type:"both",meanings:[{pos:"adj.",def:"可信的；可靠的",freq:"high"}],usage:"credible evidence 可信的证据",ex:"Is there any credible evidence?",cn:"有可信的证据吗？",tip:"cred(相信)+ible：可相信的→<b>可信的</b>。"},
+{w:"cultivate",ph:"/ˈkʌltɪveɪt/",type:"both",meanings:[{pos:"v.",def:"培养；耕作",freq:"high"}],usage:"cultivate a habit 培养习惯",ex:"Reading helps cultivate the mind.",cn:"阅读有助于陶冶心灵。",tip:"cult(耕作)+ivate：耕作→<b>培养</b>。"},
+{w:"cumulative",ph:"/ˈkjuːmjələtɪv/",type:"ky",meanings:[{pos:"adj.",def:"累积的",freq:"high"}],usage:"cumulative effect 累积效应",ex:"The cumulative effect can be harmful.",cn:"累积效应可能有害。",tip:"cumul(堆积)+ative：堆积的→<b>累积的</b>。"},
+{w:"deceive",ph:"/dɪˈsiːv/",type:"both",meanings:[{pos:"v.",def:"欺骗；蒙蔽",freq:"high"}],usage:"deceive sb into doing 骗某人做",ex:"He was deceived by his partner.",cn:"他被合伙人骗了。",tip:"de+ceive(拿)：拿走真相→<b>欺骗</b>。"},
+{w:"dedicate",ph:"/ˈdedɪkeɪt/",type:"both",meanings:[{pos:"v.",def:"奉献；致力于",freq:"high"}],usage:"be dedicated to 致力于",ex:"She dedicated her life to teaching.",cn:"她毕生致力于教学。",tip:"de+dic(宣布)+ate：宣布献出→<b>奉献</b>。"},
+{w:"deficiency",ph:"/dɪˈfɪʃnsi/",type:"both",meanings:[{pos:"n.",def:"缺乏；不足",freq:"high"}],usage:"vitamin deficiency 维生素缺乏",ex:"The deficiency of water is a serious problem.",cn:"缺水是严重问题。",tip:"de+fic(做)+iency：没做到→<b>不足</b>。"},
+{w:"defy",ph:"/dɪˈfaɪ/",type:"ky",meanings:[{pos:"v.",def:"违抗；反抗",freq:"high"}],usage:"defy the rules 违抗规则",ex:"He defied his parents' wishes.",cn:"他违背了父母的意愿。",tip:"de+fy：离开信任→<b>违抗</b>。"},
+{w:"deliberate",ph:"/dɪˈlɪbərət/",type:"both",meanings:[{pos:"adj.",def:"故意的；深思熟虑的",freq:"high"}],usage:"a deliberate act 故意的行为",ex:"It was a deliberate attempt to mislead.",cn:"这是故意误导。",tip:"de+liber(自由)+ate：自由权衡→<b>深思熟虑的</b>。"},
+{w:"demonstrate",ph:"/ˈdemənstreɪt/",type:"both",meanings:[{pos:"v.",def:"证明；展示",freq:"high"}],usage:"demonstrate that 证明",ex:"The experiment demonstrates the theory.",cn:"实验证明了理论。",tip:"de+monstr(显示)+ate：展示出来→<b>证明</b>。"},
+{w:"denote",ph:"/dɪˈnəʊt/",type:"ky",meanings:[{pos:"v.",def:"表示；意味着",freq:"high"}],usage:"denote a shift 表示转变",ex:"Red denotes danger.",cn:"红色表示危险。",tip:"de+note(标记)：标记下来→<b>表示</b>。"},
+{w:"deprive",ph:"/dɪˈpraɪv/",type:"both",meanings:[{pos:"v.",def:"剥夺；使丧失",freq:"high"}],usage:"deprive sb of sth 剥夺某人某物",ex:"They were deprived of their rights.",cn:"他们被剥夺了权利。",tip:"de+prive(私人)：拿走私有物→<b>剥夺</b>。"},
+{w:"derive",ph:"/dɪˈraɪv/",type:"both",meanings:[{pos:"v.",def:"源自；获得",freq:"high"}],usage:"derive from 源自于",ex:"The word derives from Latin.",cn:"这个词源自拉丁语。",tip:"de+rive(河)：从河水流出来→<b>源自</b>。"},
+{w:"detect",ph:"/dɪˈtekt/",type:"both",meanings:[{pos:"v.",def:"察觉；探测",freq:"high"}],usage:"detect a change 察觉变化",ex:"The machine can detect smoke.",cn:"这台机器能探测烟雾。",tip:"de+tect(覆盖)：去掉覆盖→<b>察觉</b>。"},
+{w:"deviate",ph:"/ˈdiːvieɪt/",type:"ky",meanings:[{pos:"v.",def:"偏离；违背",freq:"high"}],usage:"deviate from 偏离",ex:"The plane deviated from its course.",cn:"飞机偏离了航线。",tip:"de+vi(路)+ate：离开道路→<b>偏离</b>。"},
+{w:"diminish",ph:"/dɪˈmɪnɪʃ/",type:"both",meanings:[{pos:"v.",def:"减少；削弱",freq:"high"}],usage:"diminish the value 降低价值",ex:"The pain will gradually diminish.",cn:"疼痛会逐渐减轻。",tip:"di+min(小)+ish：变小→<b>减少</b>。"},
+{w:"discard",ph:"/dɪsˈkɑːd/",type:"both",meanings:[{pos:"v.",def:"丢弃；抛弃",freq:"high"}],usage:"discard old habits 抛弃旧习惯",ex:"Discard any food that smells bad.",cn:"扔掉有异味的食物。",tip:"dis+card(卡片)：扔卡片→<b>丢弃</b>。"},
+{w:"discipline",ph:"/ˈdɪsəplɪn/",type:"both",meanings:[{pos:"n.",def:"纪律；学科",freq:"high"}],usage:"strict discipline 严格的纪律",ex:"The school has strict discipline.",cn:"学校纪律严明。",tip:"disciple(学生)+ine：教导学生→<b>纪律</b>。"},
+{w:"dispose",ph:"/dɪˈspəʊz/",type:"both",meanings:[{pos:"v.",def:"处理；处置",freq:"high"}],usage:"dispose of 处理掉",ex:"We must dispose of the waste.",cn:"我们必须处理废物。",tip:"dis+pose(放)：分开摆放→<b>处理</b>。"},
+{w:"distinct",ph:"/dɪˈstɪŋkt/",type:"both",meanings:[{pos:"adj.",def:"明显的；截然不同的",freq:"high"}],usage:"distinct from 与...不同",ex:"The two ideas are quite distinct.",cn:"这两个想法截然不同。",tip:"di+stinct(刺)：刺出标记→<b>明显的</b>。"},
+{w:"distort",ph:"/dɪˈstɔːt/",type:"both",meanings:[{pos:"v.",def:"扭曲；歪曲",freq:"high"}],usage:"distort the truth 歪曲事实",ex:"The media distorted his words.",cn:"媒体歪曲了他的话。",tip:"dis+tort(扭)：使劲扭→<b>扭曲</b>。"},
+{w:"diverse",ph:"/daɪˈvɜːs/",type:"both",meanings:[{pos:"adj.",def:"多样的；不同的",freq:"high"}],usage:"diverse cultures 多元文化",ex:"The city has a diverse population.",cn:"城市人口多元。",tip:"di+vers(转)：转向不同方向→<b>多样的</b>。"},
+{w:"dominate",ph:"/ˈdɒmɪneɪt/",type:"both",meanings:[{pos:"v.",def:"支配；主导",freq:"high"}],usage:"dominate the market 主导市场",ex:"The company dominates the industry.",cn:"公司主导着行业。",tip:"domin(主人)+ate：像主人一样→<b>支配</b>。"},
+{w:"dubious",ph:"/ˈdjuːbiəs/",type:"ky",meanings:[{pos:"adj.",def:"怀疑的；可疑的",freq:"high"}],usage:"dubious about 对...怀疑",ex:"I am dubious about his motives.",cn:"我怀疑他的动机。",tip:"dubi(二)+ous：两心不定→<b>怀疑的</b>。"},
+{w:"dynamic",ph:"/daɪˈnæmɪk/",type:"both",meanings:[{pos:"adj.",def:"动态的；有活力的",freq:"high"}],usage:"a dynamic economy 充满活力的经济",ex:"She has a dynamic personality.",cn:"她个性充满活力。",tip:"dynam(力量)+ic：有力量的→<b>有活力的</b>。"},
+{w:"eccentric",ph:"/ɪkˈsentrɪk/",type:"ky",meanings:[{pos:"adj.",def:"古怪的",freq:"high"}],usage:"eccentric behavior 古怪的行为",ex:"The old man is quite eccentric.",cn:"老人相当古怪。",tip:"ec+centr(中心)+ic：偏离中心→<b>古怪的</b>。"},
+{w:"elaborate",ph:"/ɪˈlæbərət/",type:"both",meanings:[{pos:"adj.",def:"精心的",freq:"high"},{pos:"v.",def:"详细说明",freq:"mid"}],usage:"elaborate on 详细说明",ex:"He elaborated on his plan.",cn:"他详细说明了计划。",tip:"e+labor(劳动)+ate：付出劳动→<b>精心的</b>。"},
+{w:"eliminate",ph:"/ɪˈlɪmɪneɪt/",type:"both",meanings:[{pos:"v.",def:"消除；淘汰",freq:"high"}],usage:"eliminate the risk 消除风险",ex:"We must eliminate poverty.",cn:"我们必须消除贫困。",tip:"e+limin(门槛)+ate：赶出门外→<b>消除</b>。"},
+{w:"embrace",ph:"/ɪmˈbreɪs/",type:"both",meanings:[{pos:"v.",def:"拥抱；欣然接受",freq:"high"}],usage:"embrace change 拥抱变化",ex:"She embraced the opportunity.",cn:"她欣然接受了机会。",tip:"em+brace(手臂)：进入手臂→<b>拥抱</b>。"},
+{w:"emerge",ph:"/ɪˈmɜːdʒ/",type:"both",meanings:[{pos:"v.",def:"出现；浮现",freq:"high"}],usage:"emerge from 从...中出现",ex:"The sun emerged from behind the clouds.",cn:"太阳从云层后出现。",tip:"e+merge(沉)：从沉没中出来→<b>出现</b>。"},
+{w:"emphasize",ph:"/ˈemfəsaɪz/",type:"both",meanings:[{pos:"v.",def:"强调",freq:"high"}],usage:"emphasize the importance 强调重要性",ex:"He emphasized the need for change.",cn:"他强调了改变的必要性。",tip:"em+phas(说)+ize：说出来→<b>强调</b>。"},
+{w:"endeavor",ph:"/ɪnˈdevə/",type:"ky",meanings:[{pos:"n.",def:"努力；尽力",freq:"high"}],usage:"endeavor to do 努力做",ex:"We will endeavor to improve.",cn:"我们将努力改善。",tip:"en+deavor(责任)：负起责任→<b>努力</b>。"},
+{w:"enhance",ph:"/ɪnˈhɑːns/",type:"both",meanings:[{pos:"v.",def:"提高；增强",freq:"high"}],usage:"enhance the quality 提高质量",ex:"Good lighting enhances the mood.",cn:"好灯光能提升氛围。",tip:"en+hance(高)：使变高→<b>提高</b>。"},
+{w:"enormous",ph:"/ɪˈnɔːməs/",type:"both",meanings:[{pos:"adj.",def:"巨大的；庞大的",freq:"high"}],usage:"enormous pressure 巨大的压力",ex:"He was under enormous pressure.",cn:"他承受着巨大的压力。",tip:"e+norm(标准)+ous：超出标准→<b>巨大的</b>。"},
+{w:"ensure",ph:"/ɪnˈʃʊə/",type:"both",meanings:[{pos:"v.",def:"确保；保证",freq:"high"}],usage:"ensure that 确保",ex:"Please ensure the door is locked.",cn:"请确保门锁好。",tip:"en+sure(确定)：使确定→<b>确保</b>。"},
+{w:"entail",ph:"/ɪnˈteɪl/",type:"ky",meanings:[{pos:"v.",def:"需要；牵涉",freq:"high"}],usage:"entail doing sth 需要做某事",ex:"The job entails a lot of travel.",cn:"这份工作需要经常出差。",tip:"en+tail(切割)：切出附属物→<b>牵涉</b>。"},
+{w:"equivalent",ph:"/ɪˈkwɪvələnt/",type:"both",meanings:[{pos:"adj.",def:"相等的；等效的",freq:"high"}],usage:"be equivalent to 等同于",ex:"One mile is equivalent to 1.6 km.",cn:"一英里等于1.6公里。",tip:"equi(相等)+val(价值)+ent：价值相等→<b>相等的</b>。"},
+{w:"essential",ph:"/ɪˈsenʃl/",type:"both",meanings:[{pos:"adj.",def:"必要的；本质的",freq:"high"}],usage:"essential to 对...必不可少",ex:"Water is essential to life.",cn:"水对生命必不可少。",tip:"ess(存在)+ential：关乎存在→<b>本质的</b>。"},
+{w:"estimate",ph:"/ˈestɪmeɪt/",type:"both",meanings:[{pos:"v.",def:"估计；估价",freq:"high"}],usage:"estimate at 估计为",ex:"The cost is estimated at $100.",cn:"成本估计为100美元。",tip:"estim(价值)+ate：评估价值→<b>估计</b>。"},
+{w:"evaluate",ph:"/ɪˈvæljueɪt/",type:"both",meanings:[{pos:"v.",def:"评估；评价",freq:"high"}],usage:"evaluate the results 评估结果",ex:"We need to evaluate the effectiveness.",cn:"我们需要评估有效性。",tip:"e+valu(价值)+ate：算价值→<b>评估</b>。"},
+{w:"evident",ph:"/ˈevɪdənt/",type:"both",meanings:[{pos:"adj.",def:"明显的；明白的",freq:"high"}],usage:"it is evident that 很明显",ex:"It is evident that he lied.",cn:"很明显他撒谎了。",tip:"e+vid(看)+ent：看出来的→<b>明显的</b>。"},
+{w:"evolve",ph:"/ɪˈvɒlv/",type:"both",meanings:[{pos:"v.",def:"进化；演变",freq:"high"}],usage:"evolve into 进化成",ex:"The company evolved into a global brand.",cn:"公司发展成全球品牌。",tip:"e+volv(卷)：卷出来→<b>演变</b>。"},
+{w:"exaggerate",ph:"/ɪɡˈzædʒəreɪt/",type:"both",meanings:[{pos:"v.",def:"夸大；夸张",freq:"high"}],usage:"exaggerate the facts 夸大事实",ex:"He tends to exaggerate his problems.",cn:"他倾向于夸大问题。",tip:"ex+agger(堆积)+ate：堆出来→<b>夸大</b>。"},
+{w:"exceed",ph:"/ɪkˈsiːd/",type:"both",meanings:[{pos:"v.",def:"超过；超越",freq:"high"}],usage:"exceed expectations 超出预期",ex:"The results exceeded our expectations.",cn:"结果超出了预期。",tip:"ex+ceed(走)：走出去→<b>超过</b>。"},
+{w:"exclude",ph:"/ɪkˈskluːd/",type:"both",meanings:[{pos:"v.",def:"排除；拒绝",freq:"high"}],usage:"exclude sb from 把某人排除在外",ex:"The price excludes tax.",cn:"价格不含税。",tip:"ex+clude(关闭)：关在外面→<b>排除</b>。"},
+{w:"exclusive",ph:"/ɪkˈskluːsɪv/",type:"both",meanings:[{pos:"adj.",def:"排他的；独家的",freq:"high"}],usage:"exclusive interview 独家采访",ex:"The club is very exclusive.",cn:"这个俱乐部非常排外。",tip:"ex+clus(关闭)+ive：关在门外→<b>排他的</b>。"},
+{w:"exert",ph:"/ɪɡˈzɜːt/",type:"both",meanings:[{pos:"v.",def:"施加；运用",freq:"high"}],usage:"exert influence on 对...施加影响",ex:"Parents exert a strong influence.",cn:"父母有很强的影响。",tip:"ex+ert(做)：做出来→<b>施加</b>。"},
+{w:"exhaust",ph:"/ɪɡˈzɔːst/",type:"both",meanings:[{pos:"v.",def:"使精疲力竭；耗尽",freq:"high"}],usage:"exhaust resources 耗尽资源",ex:"The long journey exhausted us.",cn:"长途旅行使我们筋疲力尽。",tip:"ex+haust(抽水)：抽干→<b>耗尽</b>。"},
+{w:"explicit",ph:"/ɪkˈsplɪsɪt/",type:"both",meanings:[{pos:"adj.",def:"明确的；坦率的",freq:"high"}],usage:"explicit instructions 明确的指示",ex:"He gave explicit instructions.",cn:"他给出了明确指示。",tip:"ex+plic(折叠)：折出来→<b>明确的</b>。"},
+{w:"exploit",ph:"/ɪkˈsplɔɪt/",type:"both",meanings:[{pos:"v.",def:"剥削；开发；利用",freq:"high"}],usage:"exploit resources 开发资源",ex:"We must exploit solar energy.",cn:"我们必须开发利用太阳能。",tip:"ex+ploit(折叠)：展开利用→<b>开发</b>。"},
+{w:"expose",ph:"/ɪkˈspəʊz/",type:"both",meanings:[{pos:"v.",def:"暴露；揭露",freq:"high"}],usage:"expose to 暴露于",ex:"Don't expose your skin to the sun.",cn:"不要让皮肤暴露在阳光下。",tip:"ex+pose(放)：放出来→<b>暴露</b>。"},
+{w:"extract",ph:"/ɪkˈstrækt/",type:"both",meanings:[{pos:"v.",def:"提取；拔出",freq:"high"}],usage:"extract from 从...提取",ex:"We can extract oil from seeds.",cn:"我们可以从种子提取油。",tip:"ex+tract(拉)：拉出来→<b>提取</b>。"},
+{w:"facilitate",ph:"/fəˈsɪlɪteɪt/",type:"both",meanings:[{pos:"v.",def:"促进；使便利",freq:"high"}],usage:"facilitate communication 促进交流",ex:"The internet facilitates communication.",cn:"互联网促进了交流。",tip:"facil(容易)+itate：使容易→<b>促进</b>。"},
+{w:"feasible",ph:"/ˈfiːzəbl/",type:"both",meanings:[{pos:"adj.",def:"可行的",freq:"high"}],usage:"a feasible plan 可行的计划",ex:"It is not feasible to finish in one day.",cn:"一天内完成不可行。",tip:"feas(做)+ible：可做的→<b>可行的</b>。"},
+{w:"fluctuate",ph:"/ˈflʌktʃueɪt/",type:"both",meanings:[{pos:"v.",def:"波动；起伏",freq:"high"}],usage:"fluctuate between 在...波动",ex:"Prices fluctuate with supply and demand.",cn:"价格随供求波动。",tip:"fluct(波浪)+uate：像波浪一样→<b>波动</b>。"},
+{w:"formulate",ph:"/ˈfɔːmjuleɪt/",type:"both",meanings:[{pos:"v.",def:"制定；规划",freq:"high"}],usage:"formulate a policy 制定政策",ex:"They formulated a new strategy.",cn:"他们制定了新战略。",tip:"form(形状)+ulate：形成条理→<b>制定</b>。"},
+{w:"fundamental",ph:"/ˌfʌndəˈmentl/",type:"both",meanings:[{pos:"adj.",def:"根本的；基础的",freq:"high"}],usage:"fundamental principles 基本原则",ex:"There is a fundamental difference.",cn:"有根本的区别。",tip:"fund(基础)+amental：基础的→<b>根本的</b>。"},
+{w:"generate",ph:"/ˈdʒenəreɪt/",type:"both",meanings:[{pos:"v.",def:"产生；引起",freq:"high"}],usage:"generate electricity 发电",ex:"The wind can generate power.",cn:"风可以发电。",tip:"gener(产生)+ate：产生→<b>产生</b>。"},
+{w:"genuine",ph:"/ˈdʒenjuɪn/",type:"both",meanings:[{pos:"adj.",def:"真正的；真诚的",freq:"high"}],usage:"genuine interest 真正的兴趣",ex:"She showed genuine concern.",cn:"她表现出真诚的关心。",tip:"genu(出生)+ine：天生的→<b>真正的</b>。"},
+{w:"guarantee",ph:"/ˌɡærənˈtiː/",type:"both",meanings:[{pos:"v.",def:"保证；担保",freq:"high"}],usage:"guarantee to do 保证做",ex:"We guarantee the quality.",cn:"我们保证质量。",tip:"guarant(担保)+ee：担保人→<b>保证</b>。"},
+{w:"highlight",ph:"/ˈhaɪlaɪt/",type:"both",meanings:[{pos:"v.",def:"强调；突出",freq:"high"}],usage:"highlight the importance 强调重要性",ex:"The report highlights the need for action.",cn:"报告强调了行动的必要性。",tip:"high(高)+light(光)：打高光→<b>突出</b>。"},
+{w:"hypothesis",ph:"/haɪˈpɒθəsɪs/",type:"ky",meanings:[{pos:"n.",def:"假设；假说",freq:"high"}],usage:"test a hypothesis 检验假设",ex:"The experiment tested the hypothesis.",cn:"实验检验了假设。",tip:"hypo(下)+thesis(放)：放下作基础→<b>假设</b>。"},
+{w:"identical",ph:"/aɪˈdentɪkl/",type:"both",meanings:[{pos:"adj.",def:"完全相同的",freq:"high"}],usage:"identical to 与...完全相同",ex:"The twins look identical.",cn:"双胞胎看起来一模一样。",tip:"ident(相同)+ical：相同的→<b>完全相同的</b>。"},
+{w:"illustrate",ph:"/ˈɪləstreɪt/",type:"both",meanings:[{pos:"v.",def:"说明；图解",freq:"high"}],usage:"illustrate the point 说明观点",ex:"The chart illustrates the trend.",cn:"图表说明了趋势。",tip:"il+lustr(光)+ate：照亮→<b>说明</b>。"},
+{w:"impact",ph:"/ˈɪmpækt/",type:"both",meanings:[{pos:"n.",def:"影响；冲击",freq:"high"}],usage:"have an impact on 对...有影响",ex:"The policy had a huge impact.",cn:"政策产生了巨大影响。",tip:"im+pact(压紧)：压进去→<b>影响</b>。"},
+{w:"implement",ph:"/ˈɪmplɪment/",type:"both",meanings:[{pos:"v.",def:"实施；执行",freq:"high"}],usage:"implement a policy 实施政策",ex:"The government implemented new rules.",cn:"政府实施了新规定。",tip:"im+ple(填满)+ment：填满任务→<b>实施</b>。"},
+{w:"imply",ph:"/ɪmˈplaɪ/",type:"both",meanings:[{pos:"v.",def:"暗示；意味",freq:"high"}],usage:"imply that 暗示",ex:"Are you implying that I lied?",cn:"你在暗示我撒谎吗？",tip:"im+ply(折叠)：折在里面→<b>暗示</b>。"},
+{w:"impose",ph:"/ɪmˈpəʊz/",type:"both",meanings:[{pos:"v.",def:"强加；征收",freq:"high"}],usage:"impose on 强加于",ex:"They imposed a new tax.",cn:"他们征收了新税。",tip:"im+pose(放)：放上去→<b>强加</b>。"},
+{w:"incidence",ph:"/ˈɪnsɪdəns/",type:"ky",meanings:[{pos:"n.",def:"发生率",freq:"high"}],usage:"the incidence of ...的发生率",ex:"The incidence of the disease is rising.",cn:"发病率在上升。",tip:"in+cid(落下)+ence：落在头上→<b>发生率</b>。"},
+{w:"incorporate",ph:"/ɪnˈkɔːpəreɪt/",type:"both",meanings:[{pos:"v.",def:"合并；纳入",freq:"high"}],usage:"incorporate A into B 把A纳入B",ex:"We incorporated your feedback.",cn:"我们纳入了你的反馈。",tip:"in+corpor(身体)+ate：进入身体→<b>合并</b>。"},
+{w:"indicate",ph:"/ˈɪndɪkeɪt/",type:"both",meanings:[{pos:"v.",def:"表明；指示",freq:"high"}],usage:"indicate that 表明",ex:"The results indicate a positive trend.",cn:"结果表明呈积极趋势。",tip:"in+dic(说)+ate：说出→<b>表明</b>。"},
+{w:"inevitable",ph:"/ɪnˈevɪtəbl/",type:"both",meanings:[{pos:"adj.",def:"不可避免的",freq:"high"}],usage:"it is inevitable that 不可避免",ex:"Change is inevitable.",cn:"变化不可避免。",tip:"in+evit(避开)+able：不可避开→<b>不可避免</b>。"},
+{w:"infer",ph:"/ɪnˈfɜː/",type:"both",meanings:[{pos:"v.",def:"推断；推论",freq:"high"}],usage:"infer from 从...推断",ex:"We can infer that he was angry.",cn:"我们可以推断他生气了。",tip:"in+fer(带)：带进结论→<b>推断</b>。"},
+{w:"inherent",ph:"/ɪnˈhɪərənt/",type:"both",meanings:[{pos:"adj.",def:"固有的；内在的",freq:"high"}],usage:"be inherent in 存在于",ex:"There are inherent risks.",cn:"有内在风险。",tip:"in+her(黏)+ent：黏在里面→<b>固有的</b>。"},
+{w:"inhibit",ph:"/ɪnˈhɪbɪt/",type:"both",meanings:[{pos:"v.",def:"抑制；阻碍",freq:"high"}],usage:"inhibit growth 抑制生长",ex:"Fear can inhibit learning.",cn:"恐惧会阻碍学习。",tip:"in+hibit(拿)：拿住不让动→<b>抑制</b>。"},
+{w:"initiate",ph:"/ɪˈnɪʃieɪt/",type:"both",meanings:[{pos:"v.",def:"发起；开始",freq:"high"}],usage:"initiate a project 发起项目",ex:"They initiated a new program.",cn:"他们发起了新项目。",tip:"init(开始)+iate：开始→<b>发起</b>。"},
+{w:"innovate",ph:"/ˈɪnəveɪt/",type:"both",meanings:[{pos:"v.",def:"创新；改革",freq:"high"}],usage:"innovate constantly 不断创新",ex:"Companies must innovate to survive.",cn:"公司必须创新才能生存。",tip:"in+nov(新)+ate：引入新事物→<b>创新</b>。"},
+{w:"integrate",ph:"/ˈɪntɪɡreɪt/",type:"both",meanings:[{pos:"v.",def:"整合；融入",freq:"high"}],usage:"integrate into 融入",ex:"Immigrants integrated into the community.",cn:"移民融入了社区。",tip:"integr(完整)+ate：使完整→<b>整合</b>。"},
+{w:"intense",ph:"/ɪnˈtens/",type:"both",meanings:[{pos:"adj.",def:"强烈的；紧张的",freq:"high"}],usage:"intense pressure 巨大的压力",ex:"The competition is intense.",cn:"竞争非常激烈。",tip:"in+tens(伸展)+e：拉紧→<b>紧张的</b>。"},
+{w:"interfere",ph:"/ˌɪntəˈfɪə/",type:"both",meanings:[{pos:"v.",def:"干涉；妨碍",freq:"high"}],usage:"interfere with 妨碍",ex:"Don't interfere with my work.",cn:"别妨碍我工作。",tip:"inter(之间)+fere(打)：在中间打→<b>干涉</b>。"},
+{w:"interpret",ph:"/ɪnˈtɜːprɪt/",type:"both",meanings:[{pos:"v.",def:"解释；口译",freq:"high"}],usage:"interpret as 把...理解为",ex:"How do you interpret this poem?",cn:"你如何理解这首诗？",tip:"inter+pret(价值)：翻译→<b>解释</b>。"},
+{w:"intricate",ph:"/ˈɪntrɪkət/",type:"ky",meanings:[{pos:"adj.",def:"复杂的；错综的",freq:"high"}],usage:"intricate details 复杂的细节",ex:"The pattern is very intricate.",cn:"图案非常复杂。",tip:"in+tric(纠缠)+ate：内部纠缠→<b>复杂的</b>。"},
+{w:"intrinsic",ph:"/ɪnˈtrɪnzɪk/",type:"ky",meanings:[{pos:"adj.",def:"固有的；本质的",freq:"high"}],usage:"intrinsic value 内在价值",ex:"The intrinsic value is hard to measure.",cn:"内在价值很难衡量。",tip:"intrin(内部)+sic：内部的→<b>固有的</b>。"},
+{w:"involve",ph:"/ɪnˈvɒlv/",type:"both",meanings:[{pos:"v.",def:"涉及；包含",freq:"high"}],usage:"be involved in 卷入",ex:"The job involves a lot of travel.",cn:"这份工作涉及大量出差。",tip:"in+volv(卷)：卷入→<b>涉及</b>。"},
+{w:"isolate",ph:"/ˈaɪsəleɪt/",type:"both",meanings:[{pos:"v.",def:"隔离；孤立",freq:"high"}],usage:"isolate from 与...隔离",ex:"The patient was isolated.",cn:"病人被隔离了。",tip:"isol(岛)+ate：变成孤岛→<b>隔离</b>。"},
+{w:"justify",ph:"/ˈdʒʌstɪfaɪ/",type:"both",meanings:[{pos:"v.",def:"证明...正当",freq:"high"}],usage:"justify doing sth 证明做某事正当",ex:"How can you justify such behavior?",cn:"你怎么能为这种行为辩护？",tip:"just(公正)+ify：使公正→<b>证明正当</b>。"},
+{w:"launch",ph:"/lɔːntʃ/",type:"both",meanings:[{pos:"v.",def:"发射；发起",freq:"high"}],usage:"launch a campaign 发起运动",ex:"They launched a new product.",cn:"他们推出了新产品。",tip:"原指投掷长矛→<b>发射、发起</b>。"},
+{w:"legitimate",ph:"/lɪˈdʒɪtɪmət/",type:"both",meanings:[{pos:"adj.",def:"合法的；合理的",freq:"high"}],usage:"legitimate concerns 合理的担忧",ex:"They have legitimate concerns.",cn:"他们有合理的担忧。",tip:"leg(法律)+itim+ate：合法的→<b>合法的</b>。"},
+{w:"magnify",ph:"/ˈmæɡnɪfaɪ/",type:"both",meanings:[{pos:"v.",def:"放大；夸大",freq:"high"}],usage:"magnify the problem 夸大问题",ex:"The lens magnifies the image.",cn:"透镜放大了图像。",tip:"magn(大)+ify：使变大→<b>放大</b>。"},
+{w:"maintain",ph:"/meɪnˈteɪn/",type:"both",meanings:[{pos:"v.",def:"维持；保养；主张",freq:"high"}],usage:"maintain a balance 保持平衡",ex:"It is important to maintain a healthy diet.",cn:"保持健康饮食很重要。",tip:"main(手)+tain(拿)：用手拿住→<b>维持</b>。"},
+{w:"manipulate",ph:"/məˈnɪpjuleɪt/",type:"both",meanings:[{pos:"v.",def:"操纵；控制",freq:"high"}],usage:"manipulate public opinion 操纵舆论",ex:"He manipulated the data.",cn:"他操纵了数据。",tip:"mani(手)+pul(抓)+ate：用手抓→<b>操纵</b>。"},
+{w:"mediate",ph:"/ˈmiːdieɪt/",type:"ky",meanings:[{pos:"v.",def:"调解；斡旋",freq:"high"}],usage:"mediate between 在...调解",ex:"The UN tried to mediate.",cn:"联合国试图斡旋。",tip:"medi(中间)+ate：处于中间→<b>调解</b>。"},
+{w:"modify",ph:"/ˈmɒdɪfaɪ/",type:"both",meanings:[{pos:"v.",def:"修改；调整",freq:"high"}],usage:"modify the plan 修改计划",ex:"We need to modify our approach.",cn:"我们需要调整方法。",tip:"mod(方式)+ify：改变方式→<b>修改</b>。"},
+{w:"monitor",ph:"/ˈmɒnɪtə/",type:"both",meanings:[{pos:"v.",def:"监控",freq:"high"}],usage:"monitor progress 监控进度",ex:"We monitor the situation closely.",cn:"我们密切关注局势。",tip:"monit(警告)+or：警告者→<b>监控</b>。"},
+{w:"motivate",ph:"/ˈməʊtɪveɪt/",type:"both",meanings:[{pos:"v.",def:"激励；激发",freq:"high"}],usage:"motivate sb to do 激励某人做",ex:"The teacher motivated us to study.",cn:"老师激励我们学习。",tip:"mot(动)+ivate：使动起来→<b>激励</b>。"},
+{w:"neutral",ph:"/ˈnjuːtrəl/",type:"both",meanings:[{pos:"adj.",def:"中立的；中性的",freq:"high"}],usage:"remain neutral 保持中立",ex:"Switzerland remained neutral.",cn:"瑞士保持中立。",tip:"neuter(中性的)→<b>中立的</b>。"},
+{w:"obscure",ph:"/əbˈskjʊə/",type:"both",meanings:[{pos:"adj.",def:"模糊的；无名的",freq:"high"}],usage:"obscure meaning 模糊的含义",ex:"The meaning is obscure.",cn:"含义模糊不清。",tip:"ob+scur(盖)：盖住→<b>模糊的</b>。"},
+{w:"obtain",ph:"/əbˈteɪn/",type:"both",meanings:[{pos:"v.",def:"获得；得到",freq:"high"}],usage:"obtain permission 获得许可",ex:"You need to obtain a visa.",cn:"你需要获得签证。",tip:"ob+tain(拿)：拿到→<b>获得</b>。"},
+{w:"occupy",ph:"/ˈɒkjupaɪ/",type:"both",meanings:[{pos:"v.",def:"占据；占用",freq:"high"}],usage:"be occupied with 忙于",ex:"The bed occupies most of the room.",cn:"床占据了大部分空间。",tip:"oc+cupy(抓)：抓住→<b>占据</b>。"},
+{w:"optimize",ph:"/ˈɒptɪmaɪz/",type:"both",meanings:[{pos:"v.",def:"优化；充分利用",freq:"high"}],usage:"optimize performance 优化性能",ex:"We need to optimize the process.",cn:"我们需要优化流程。",tip:"optim(最好)+ize：使最好→<b>优化</b>。"},
+{w:"overwhelm",ph:"/ˌəʊvəˈwelm/",type:"both",meanings:[{pos:"v.",def:"压倒；淹没",freq:"high"}],usage:"be overwhelmed by 被...压倒",ex:"She was overwhelmed by the response.",cn:"她被这反应淹没了。",tip:"over+whelm(淹没)→<b>压倒</b>。"},
+{w:"participate",ph:"/pɑːˈtɪsɪpeɪt/",type:"both",meanings:[{pos:"v.",def:"参加；参与",freq:"high"}],usage:"participate in 参加",ex:"Everyone participated in the discussion.",cn:"每个人参与讨论。",tip:"part(部分)+cip(拿)+ate：拿一部分→<b>参与</b>。"},
+{w:"perceive",ph:"/pəˈsiːv/",type:"both",meanings:[{pos:"v.",def:"察觉；理解",freq:"high"}],usage:"perceive as 把...看作",ex:"He is perceived as a leader.",cn:"他被看作领导者。",tip:"per+ceive(拿)：完全抓住→<b>察觉</b>。"},
+{w:"persist",ph:"/pəˈsɪst/",type:"both",meanings:[{pos:"v.",def:"坚持；持续",freq:"high"}],usage:"persist in doing 坚持做",ex:"She persisted in her efforts.",cn:"她坚持不懈。",tip:"per+sist(站)：始终站着→<b>坚持</b>。"},
+{w:"perspective",ph:"/pəˈspektɪv/",type:"both",meanings:[{pos:"n.",def:"视角；观点",freq:"high"}],usage:"from a perspective 从...角度",ex:"Try to see it from my perspective.",cn:"试着从我的角度看。",tip:"per+spect(看)+ive：看穿→<b>视角</b>。"},
+{w:"phenomenon",ph:"/fəˈnɒmɪnən/",type:"both",meanings:[{pos:"n.",def:"现象",freq:"high"}],usage:"a natural phenomenon 自然现象",ex:"It's a global phenomenon.",cn:"这是全球现象。",tip:"phen(显示)+omenon：显示出来→<b>现象</b>。"},
+{w:"potential",ph:"/pəˈtenʃl/",type:"both",meanings:[{pos:"adj.",def:"潜在的",freq:"high"},{pos:"n.",def:"潜力",freq:"mid"}],usage:"reach one's potential 发挥潜力",ex:"She has great potential.",cn:"她有巨大潜力。",tip:"potent(力量)+ial：有力量的→<b>潜力</b>。"},
+{w:"precise",ph:"/prɪˈsaɪs/",type:"both",meanings:[{pos:"adj.",def:"精确的；准确的",freq:"high"}],usage:"to be precise 确切地说",ex:"Can you be more precise?",cn:"你能更精确吗？",tip:"pre+cis(切)：提前切好→<b>精确的</b>。"},
+{w:"predict",ph:"/prɪˈdɪkt/",type:"both",meanings:[{pos:"v.",def:"预测；预言",freq:"high"}],usage:"predict that 预测",ex:"It's hard to predict the future.",cn:"很难预测未来。",tip:"pre+dict(说)：提前说→<b>预测</b>。"},
+{w:"preliminary",ph:"/prɪˈlɪmɪnəri/",type:"both",meanings:[{pos:"adj.",def:"初步的；预备的",freq:"high"}],usage:"preliminary results 初步结果",ex:"These are preliminary findings.",cn:"这些是初步发现。",tip:"pre+limin(门槛)+ary：门槛前→<b>初步的</b>。"},
+{w:"presume",ph:"/prɪˈzjuːm/",type:"both",meanings:[{pos:"v.",def:"假定；推测",freq:"high"}],usage:"presume that 假定",ex:"I presume you are hungry.",cn:"我想你饿了吧。",tip:"pre+sume(拿)：提前拿定主意→<b>假定</b>。"},
+{w:"prevail",ph:"/prɪˈveɪl/",type:"ky",meanings:[{pos:"v.",def:"盛行；占优势",freq:"high"}],usage:"prevail over 战胜",ex:"Justice will prevail.",cn:"正义必胜。",tip:"pre+vail(力量)：力量在前→<b>占优势</b>。"},
+{w:"priority",ph:"/praɪˈɒrəti/",type:"both",meanings:[{pos:"n.",def:"优先；优先权",freq:"high"}],usage:"top priority 头等大事",ex:"Safety is our top priority.",cn:"安全是头等大事。",tip:"prior(前)+ity：排前面→<b>优先</b>。"},
+{w:"prohibit",ph:"/prəˈhɪbɪt/",type:"both",meanings:[{pos:"v.",def:"禁止",freq:"high"}],usage:"prohibit sb from doing 禁止做",ex:"Smoking is prohibited here.",cn:"这里禁止吸烟。",tip:"pro+hibit(拿)：前面挡住→<b>禁止</b>。"},
+{w:"prominent",ph:"/ˈprɒmɪnənt/",type:"both",meanings:[{pos:"adj.",def:"突出的；著名的",freq:"high"}],usage:"a prominent figure 杰出人物",ex:"He is a prominent scientist.",cn:"他是一位杰出科学家。",tip:"pro+min(突出)+ent：向前突出→<b>突出的</b>。"},
+{w:"prompt",ph:"/prɒmpt/",type:"both",meanings:[{pos:"v.",def:"促使",freq:"high"},{pos:"adj.",def:"迅速的",freq:"mid"}],usage:"prompt sb to do 促使做",ex:"What prompted you to change?",cn:"什么促使你改变？",tip:"pro+empt(拿)：拿出来→<b>促使</b>。"},
+{w:"prospect",ph:"/ˈprɒspekt/",type:"both",meanings:[{pos:"n.",def:"前景；可能性",freq:"high"}],usage:"job prospects 就业前景",ex:"The prospects are good.",cn:"前景良好。",tip:"pro+spect(看)：向前看→<b>前景</b>。"},
+{w:"provoke",ph:"/prəˈvəʊk/",type:"both",meanings:[{pos:"v.",def:"激怒；引发",freq:"high"}],usage:"provoke a reaction 引发反应",ex:"His comments provoked anger.",cn:"评论激起了愤怒。",tip:"pro+voke(喊)：面前喊→<b>激怒</b>。"},
+{w:"pursue",ph:"/pəˈsjuː/",type:"both",meanings:[{pos:"v.",def:"追求；从事",freq:"high"}],usage:"pursue a dream 追求梦想",ex:"She decided to pursue a career in law.",cn:"她决定从事法律职业。",tip:"pur+sue(跟随)：跟着向前→<b>追求</b>。"},
+{w:"reconcile",ph:"/ˈrekənsaɪl/",type:"ky",meanings:[{pos:"v.",def:"调和；使和解",freq:"high"}],usage:"reconcile with 与...和解",ex:"They reconciled after the argument.",cn:"争吵后他们和解了。",tip:"re+concile(召集)：再召集→<b>调和</b>。"},
+{w:"refute",ph:"/rɪˈfjuːt/",type:"ky",meanings:[{pos:"v.",def:"反驳；驳斥",freq:"high"}],usage:"refute an argument 反驳论点",ex:"He refuted the claims.",cn:"他驳斥了这些说法。",tip:"re+fute(打)：打回去→<b>反驳</b>。"},
+{w:"reinforce",ph:"/ˌriːɪnˈfɔːs/",type:"both",meanings:[{pos:"v.",def:"加强；增援",freq:"high"}],usage:"reinforce the idea 强化观念",ex:"The evidence reinforces our theory.",cn:"证据强化了理论。",tip:"re+in+force(力量)：加入力量→<b>加强</b>。"},
+{w:"release",ph:"/rɪˈliːs/",type:"both",meanings:[{pos:"v.",def:"释放；发布",freq:"high"}],usage:"release a report 发布报告",ex:"The prisoner was released.",cn:"囚犯被释放了。",tip:"re+lease(松)：松开→<b>释放</b>。"},
+{w:"reluctant",ph:"/rɪˈlʌktənt/",type:"both",meanings:[{pos:"adj.",def:"不情愿的",freq:"high"}],usage:"be reluctant to do 不愿做",ex:"She was reluctant to leave.",cn:"她不愿离开。",tip:"re+luct(挣扎)+ant：反抗→<b>不情愿的</b>。"},
+{w:"restore",ph:"/rɪˈstɔː/",type:"both",meanings:[{pos:"v.",def:"恢复；修复",freq:"high"}],usage:"restore order 恢复秩序",ex:"The building was restored.",cn:"建筑被修复了。",tip:"re+store(建立)：重建→<b>恢复</b>。"},
+{w:"restrain",ph:"/rɪˈstreɪn/",type:"both",meanings:[{pos:"v.",def:"抑制；约束",freq:"high"}],usage:"restrain oneself 克制自己",ex:"He could not restrain his anger.",cn:"他无法抑制怒火。",tip:"re+strain(拉紧)：拉回来→<b>抑制</b>。"},
+{w:"retain",ph:"/rɪˈteɪn/",type:"both",meanings:[{pos:"v.",def:"保留；保持",freq:"high"}],usage:"retain control 保持控制",ex:"The soil retains water.",cn:"土壤保持水分。",tip:"re+tain(拿)：拿回来→<b>保留</b>。"},
+{w:"retrieve",ph:"/rɪˈtriːv/",type:"ky",meanings:[{pos:"v.",def:"取回；检索",freq:"high"}],usage:"retrieve data 检索数据",ex:"The dog retrieved the ball.",cn:"狗把球叼回来。",tip:"re+trieve(找)：找回来→<b>取回</b>。"},
+{w:"reveal",ph:"/rɪˈviːl/",type:"both",meanings:[{pos:"v.",def:"揭示；显露",freq:"high"}],usage:"reveal the truth 揭示真相",ex:"The survey revealed a problem.",cn:"调查揭示问题。",tip:"re+veal(面纱)：揭开面纱→<b>揭示</b>。"},
+{w:"rigid",ph:"/ˈrɪdʒɪd/",type:"both",meanings:[{pos:"adj.",def:"严格的；僵硬的",freq:"high"}],usage:"rigid rules 严格的规定",ex:"The rules are too rigid.",cn:"规则太死板了。",tip:"rig(硬)+id：僵硬的→<b>严格的</b>。"},
+{w:"scatter",ph:"/ˈskætə/",type:"both",meanings:[{pos:"v.",def:"分散；散开",freq:"high"}],usage:"scatter seeds 撒种",ex:"The crowd scattered.",cn:"人群散开了。",tip:"散开→<b>分散</b>。"},
+{w:"scrutiny",ph:"/ˈskruːtəni/",type:"ky",meanings:[{pos:"n.",def:"仔细检查；审查",freq:"high"}],usage:"under scrutiny 受到审查",ex:"The plan is under scrutiny.",cn:"计划正受到审查。",tip:"scru(检查)+tiny：仔细看→<b>审查</b>。"},
+{w:"simulate",ph:"/ˈsɪmjuleɪt/",type:"both",meanings:[{pos:"v.",def:"模拟；假装",freq:"high"}],usage:"simulate conditions 模拟条件",ex:"The software simulates real situations.",cn:"软件模拟真实情况。",tip:"simul(相似)+ate：做得相似→<b>模拟</b>。"},
+{w:"sophisticated",ph:"/səˈfɪstɪkeɪtɪd/",type:"both",meanings:[{pos:"adj.",def:"复杂的；老练的",freq:"high"}],usage:"sophisticated technology 复杂技术",ex:"She is a sophisticated woman.",cn:"她是个老练的女人。",tip:"soph(智慧)+isticated：有智慧的→<b>老练的</b>。"},
+{w:"spontaneous",ph:"/spɒnˈteɪniəs/",type:"ky",meanings:[{pos:"adj.",def:"自发的；自然的",freq:"high"}],usage:"spontaneous applause 自发的掌声",ex:"The crowd broke into spontaneous cheers.",cn:"人群自发欢呼。",tip:"spon(自愿)+taneous：自愿的→<b>自发的</b>。"},
+{w:"stimulate",ph:"/ˈstɪmjuleɪt/",type:"both",meanings:[{pos:"v.",def:"刺激；激励",freq:"high"}],usage:"stimulate growth 刺激增长",ex:"The policy stimulates the economy.",cn:"政策刺激了经济。",tip:"stimul(刺)+ate：扎一下→<b>刺激</b>。"},
+{w:"subsequent",ph:"/ˈsʌbsɪkwənt/",type:"both",meanings:[{pos:"adj.",def:"随后的；后来的",freq:"high"}],usage:"subsequent events 随后的事件",ex:"Subsequent events proved him right.",cn:"随后的事件证明他对了。",tip:"sub+sequ(跟随)+ent：跟在后面→<b>随后的</b>。"},
+{w:"substitute",ph:"/ˈsʌbstɪtjuːt/",type:"both",meanings:[{pos:"n.",def:"代替；替代品",freq:"high"}],usage:"substitute A for B 用A代替B",ex:"You can substitute honey for sugar.",cn:"你可以用蜂蜜代替糖。",tip:"sub+stitute(站)：站下面备用→<b>替代</b>。"},
+{w:"subtle",ph:"/ˈsʌtl/",type:"both",meanings:[{pos:"adj.",def:"微妙的；细微的",freq:"high"}],usage:"a subtle difference 细微的差别",ex:"There is a subtle difference.",cn:"有一个微妙的区别。",tip:"sub+tle(织)：下面织→<b>微妙的</b>。"},
+{w:"sufficient",ph:"/səˈfɪʃnt/",type:"both",meanings:[{pos:"adj.",def:"足够的；充分的",freq:"high"}],usage:"sufficient evidence 足够的证据",ex:"We have sufficient food.",cn:"我们有充足的食物。",tip:"suf+fic(做)+ient：做到位→<b>足够的</b>。"},
+{w:"suppress",ph:"/səˈpres/",type:"ky",meanings:[{pos:"v.",def:"镇压；抑制",freq:"high"}],usage:"suppress emotions 抑制情绪",ex:"He suppressed a smile.",cn:"他忍住没笑。",tip:"sup+press(压)：向下压→<b>镇压</b>。"},
+{w:"sustain",ph:"/səˈsteɪn/",type:"both",meanings:[{pos:"v.",def:"维持；支撑",freq:"high"}],usage:"sustain growth 维持增长",ex:"The economy cannot sustain this growth.",cn:"经济无法维持这种增长。",tip:"sus+tain(拿)：下面托着→<b>支撑</b>。"},
+{w:"terminate",ph:"/ˈtɜːmɪneɪt/",type:"both",meanings:[{pos:"v.",def:"终止；结束",freq:"high"}],usage:"terminate the contract 终止合同",ex:"The contract was terminated.",cn:"合同被终止了。",tip:"termin(界限)+ate：划界限→<b>终止</b>。"},
+{w:"transform",ph:"/trænsˈfɔːm/",type:"both",meanings:[{pos:"v.",def:"改变；转换",freq:"high"}],usage:"transform into 变成",ex:"The city has been transformed.",cn:"城市改变了。",tip:"trans+form(形状)：变形状→<b>改变</b>。"},
+{w:"trigger",ph:"/ˈtrɪɡə/",type:"both",meanings:[{pos:"v.",def:"引发；触发",freq:"high"}],usage:"trigger a reaction 引发反应",ex:"The news triggered panic.",cn:"消息引发了恐慌。",tip:"原指扳机→<b>触发</b>。"},
+{w:"ultimate",ph:"/ˈʌltɪmət/",type:"both",meanings:[{pos:"adj.",def:"最终的；根本的",freq:"high"}],usage:"ultimate goal 最终目标",ex:"Our ultimate goal is peace.",cn:"最终目标是和平。",tip:"ultim(最后)+ate：最后的→<b>最终的</b>。"},
+{w:"undergo",ph:"/ˌʌndəˈɡəʊ/",type:"both",meanings:[{pos:"v.",def:"经历；遭受",freq:"high"}],usage:"undergo surgery 接受手术",ex:"He underwent major surgery.",cn:"他接受了大手术。",tip:"under+go(走)：下面走→<b>经历</b>。"},
+{w:"undermine",ph:"/ˌʌndəˈmaɪn/",type:"both",meanings:[{pos:"v.",def:"破坏；削弱",freq:"high"}],usage:"undermine confidence 削弱信心",ex:"Criticism undermined her confidence.",cn:"批评削弱了信心。",tip:"under+mine(挖)：下面挖→<b>破坏</b>。"},
+{w:"unify",ph:"/ˈjuːnɪfaɪ/",type:"both",meanings:[{pos:"v.",def:"统一；使一致",freq:"high"}],usage:"unify the country 统一国家",ex:"The leader unified the nation.",cn:"领袖统一了国家。",tip:"uni(一)+fy：使成一→<b>统一</b>。"},
+{w:"utilize",ph:"/ˈjuːtəlaɪz/",type:"both",meanings:[{pos:"v.",def:"利用；使用",freq:"high"}],usage:"utilize resources 利用资源",ex:"We must utilize solar energy.",cn:"必须利用太阳能。",tip:"util(用)+ize：使用→<b>利用</b>。"},
+{w:"vague",ph:"/veɪɡ/",type:"both",meanings:[{pos:"adj.",def:"模糊的；含糊的",freq:"high"}],usage:"a vague idea 模糊的想法",ex:"I have a vague memory of it.",cn:"只有模糊的记忆。",tip:"vag(游荡)+ue：游荡不定→<b>模糊的</b>。"},
+{w:"validate",ph:"/ˈvælɪdeɪt/",type:"both",meanings:[{pos:"v.",def:"证实；使生效",freq:"high"}],usage:"validate a claim 证实声明",ex:"The data validates our theory.",cn:"数据证实了理论。",tip:"valid(有效)+ate：使有效→<b>证实</b>。"},
+{w:"verify",ph:"/ˈverɪfaɪ/",type:"both",meanings:[{pos:"v.",def:"核实；证明",freq:"high"}],usage:"verify the facts 核实事实",ex:"We need to verify the information.",cn:"我们需要核实信息。",tip:"ver(真实)+ify：使真实→<b>核实</b>。"},
+{w:"vulnerable",ph:"/ˈvʌlnərəbl/",type:"both",meanings:[{pos:"adj.",def:"脆弱的；易受伤害的",freq:"high"}],usage:"vulnerable to 易受伤害",ex:"Children are vulnerable to disease.",cn:"儿童易受疾病侵害。",tip:"vulner(伤)+able：易受伤→<b>脆弱的</b>。"},
+{w:"warrant",ph:"/ˈwɒrənt/",type:"ky",meanings:[{pos:"v.",def:"保证；使有必要",freq:"high"}],usage:"warrant attention 值得注意",ex:"The situation warrants our attention.",cn:"情况值得注意。",tip:"warr(保护)+ant：保护凭证→<b>保证</b>。"},
+{w:"withdraw",ph:"/wɪðˈdrɔː/",type:"both",meanings:[{pos:"v.",def:"撤回；取款；退出",freq:"high"}],usage:"withdraw from 退出",ex:"He withdrew from the race.",cn:"他退出了比赛。",tip:"with(回)+draw(拉)：拉回来→<b>撤回</b>。"},
+{w:"yield",ph:"/jiːld/",type:"both",meanings:[{pos:"v.",def:"屈服；产生",freq:"high"}],usage:"yield to 屈服于",ex:"The tree yields fruit.",cn:"树产水果。",tip:"交出战利品→<b>屈服、产生</b>。"}
+];
+
+const DAILY_LIMIT = 10;
+const STORAGE_KEY = 'kimi_vocab_300_final';
+
+let currentTab = 'today'; 
+let progress = loadProgress();
+let todayNewList = [];     
+let todayReviewList = [];  
+let currentIndex = 0;
+let isReviewRevealed = false;
+let saveTimeout = null;
+
+function loadProgress() {
+  try {
+    const data = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (data && data.words) return data;
+  } catch (e) {}
+  return { words: {}, daily: { date: getTodayStr(), learnedCount: 0 } };
+}
+
+function saveProgress() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+}
+
+function getTodayStr() {
+  const d = new Date();
+  return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
+}
+
+function checkDailyReset() {
+  const today = getTodayStr();
+  if (progress.daily.date !== today) {
+    progress.daily = { date: today, learnedCount: 0 };
+    saveProgress();
+  }
+}
+
+function initDailyLists() {
+  checkDailyReset();
+  const allLearned = Object.keys(progress.words);
+  const now = Date.now();
+
+  // 获取需要复习的词（按到期时间排序）
+  todayReviewList = WORDS.filter(w => {
+    const stat = progress.words[w.w];
+    return stat && stat.nextReview <= now;
+  });
+
+  // 获取未学过的新词，并随机打乱
+  const unlearned = WORDS.filter(w => !allLearned.includes(w.w));
+  const shuffledUnlearned = [...unlearned].sort(() => Math.random() - 0.5); 
+  
+  const remainingLimit = Math.max(0, DAILY_LIMIT - progress.daily.learnedCount);
+  todayNewList = shuffledUnlearned.slice(0, remainingLimit);
+}
+
+function switchTab(tab) {
+  currentTab = tab;
+  currentIndex = 0;
+  isReviewRevealed = false;
+  document.querySelectorAll('.tab').forEach(el => {
+    el.classList.toggle('active', el.dataset.tab === tab);
+  });
+  initDailyLists();
+  renderContent();
+}
+
+function renderContent() {
+  const container = document.getElementById('content');
+  updateStats();
+
+  if (currentTab === 'today') {
+    if (todayNewList.length === 0) {
+      if (progress.daily.learnedCount >= DAILY_LIMIT) {
+        container.innerHTML = `<div class="empty">🎉 太棒了！今天的新词（${DAILY_LIMIT}个）已经全部学完。<br>去“复习”看看有没有需要巩固的吧。</div>`;
+      } else {
+        container.innerHTML = `<div class="empty">词库里的词已经全部学完啦！</div>`;
+      }
+      return;
+    }
+    if (currentIndex >= todayNewList.length) {
+      container.innerHTML = `<div class="empty">✅ 当前批次已完成！<br>刷新或去复习看看。</div>`;
+      return;
+    }
+    
+    const w = todayNewList[currentIndex];
+    const savedNote = progress.words[w.w]?.notes || "";
+    
+    container.innerHTML = `
+      <div class="word-card">
+        <div class="word-head">
+          <div class="word">${w.w}</div>
+          <div class="phonetic">${w.ph}</div>
+          <button class="speak-btn" onclick="speak('${w.w}')">🔊 发音</button>
+          <span class="tag tag-${w.type}">${w.type === 'both' ? '六级/考研' : (w.type === 'cet6' ? '六级' : '考研')}</span>
+        </div>
+        <div class="meanings">
+          ${w.meanings.map(m => `
+            <div class="meaning">
+              <span class="pos">${m.pos}</span>
+              <span>${m.def}</span>
+              <span class="freq freq-${m.freq}">${m.freq === 'high' ? '最常用' : (m.freq === 'mid' ? '常用' : '少用')}</span>
+            </div>
+          `).join('')}
+        </div>
+        
+        ${w.usage ? `<div class="usage-box"><b>用法/短语：</b>${w.usage}</div>` : ''}
+        
+        <div class="example">
+          <div class="en">${w.ex}</div>
+          <div class="cn">${w.cn}</div>
+        </div>
+        <div class="memory-tip"><b>助记：</b>${w.tip}</div>
+        
+        <div class="notes-box">
+          <label>📝 我的笔记（输入后自动保存）</label>
+          <textarea oninput="saveNote('${w.w}', this.value)" placeholder="记录你的记忆方法、易混淆点...">${savedNote}</textarea>
+        </div>
+
+        <div class="card-actions">
+          <button class="btn btn-good" onclick="markNewLearned('${w.w}')">记住了，下一个</button>
+        </div>
+      </div>
+      <div style="text-align:center; color:var(--muted); font-size:14px; margin-top:10px;">
+        今日进度：已学 ${progress.daily.learnedCount} / ${DAILY_LIMIT}
+      </div>
+    `;
+  } 
+  else if (currentTab === 'review') {
+    if (todayReviewList.length === 0) {
+      container.innerHTML = `<div class="empty">🌴 暂无到期的复习单词，去学点新词吧！</div>`;
+      return;
+    }
+    if (currentIndex >= todayReviewList.length) {
+      container.innerHTML = `<div class="empty">🎉 今日复习任务已全部完成！</div>`;
+      return;
+    }
+
+    const w = todayReviewList[currentIndex];
+    container.innerHTML = `
+      <div class="word-card">
+        <div class="word-head">
+          <div class="word">${w.w}</div>
+          <div class="phonetic">${w.ph}</div>
+          <button class="speak-btn" onclick="speak('${w.w}')">🔊</button>
+        </div>
+        
+        ${!isReviewRevealed ? `
+          <div style="text-align:center; margin:40px 0; color:var(--muted)">点击下方按钮回忆词义</div>
+        ` : `
+          <div class="meanings" style="margin-top:20px;">
+            ${w.meanings.map(m => `<div class="meaning"><span class="pos">${m.pos}</span><span>${m.def}</span></div>`).join('')}
+          </div>
+          ${w.usage ? `<div class="usage-box"><b>用法：</b>${w.usage}</div>` : ''}
+          <div class="example"><div class="en">${w.ex}</div><div class="cn">${w.cn}</div></div>
+        `}
+
+        <div class="card-actions" style="margin-top:24px;">
+          ${!isReviewRevealed ? `
+            <button class="btn btn-primary" onclick="revealReview()">显示答案</button>
+          ` : `
+            <button class="btn btn-bad" onclick="markReview('${w.w}', false)">😵 不记得</button>
+            <button class="btn btn-good" onclick="markReview('${w.w}', true)">😎 记得</button>
+          `}
+        </div>
+      </div>
+      <div style="text-align:center; color:var(--muted); font-size:14px; margin-top:10px;">
+        剩余复习：${todayReviewList.length - currentIndex}
+      </div>
+    `;
+  }
+  else if (currentTab === 'all') {
+    container.innerHTML = WORDS.map(w => {
+      const isLearned = progress.words[w.w] ? '✅' : '⭕';
+      return `
+      <div class="word-card" style="padding:12px 16px; opacity:${isLearned==='✅'?1:0.7}">
+        <div style="display:flex; justify-content:space-between; align-items:center">
+          <div>
+            <span style="margin-right:8px">${isLearned}</span>
+            <b style="font-size:18px;color:var(--accent)">${w.w}</b> 
+            <span style="color:var(--muted);font-size:14px;margin-left:8px">${w.ph}</span>
+          </div>
+          <button class="speak-btn" onclick="speak('${w.w}')">🔊</button>
+        </div>
+        <div style="font-size:14px;margin-top:6px;color:#cfe0ff">${w.meanings[0].def}</div>
+      </div>
+      `;
+    }).join('');
+  }
+}
+
+function speak(text) {
+  if (!window.speechSynthesis) return alert("当前浏览器不支持发音");
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US';
+  u.rate = 0.85;
+  window.speechSynthesis.speak(u);
+}
+
+function saveNote(word, text) {
+  if (!progress.words[word]) progress.words[word] = {};
+  progress.words[word].notes = text;
+  // 防抖保存
+  clearTimeout(saveTimeout);
+  saveTimeout = setTimeout(() => { saveProgress(); }, 500);
+}
+
+function exportNotes(format) {
+  let txtContent = "============= 我的英语单词笔记 =============\n\n";
+  let mdContent = "# 我的英语单词笔记\n\n";
+  let count = 0;
+  
+  for (const w of WORDS) {
+    const stat = progress.words[w.w];
+    if (stat && stat.notes && stat.notes.trim() !== "") {
+      
+      if (format === 'md') {
+        mdContent += `## ${w.w}  ${w.ph}\n\n`;
+        mdContent += `- **类型**: ${w.type === 'both' ? '六级/考研' : (w.type === 'cet6' ? '六级' : '考研')}\n`;
+        mdContent += `- **释义**: ${w.meanings.map(m=>m.def).join('；')}\n`;
+        if(w.usage) mdContent += `- **用法**: ${w.usage}\n`;
+        if(w.ex) mdContent += `- **例句**: \n  > ${w.ex}\n  > ${w.cn}\n`;
+        if(w.tip) mdContent += `- **助记**: ${w.tip.replace(/<[^>]+>/g, '')}\n`;
+        mdContent += `- **📝 我的笔记**:\n\n  > ${stat.notes.replace(/\n/g, '\n  > ')}\n\n---\n\n`;
+      } else {
+        txtContent += `【单词】 ${w.w}  ${w.ph}\n`;
+        txtContent += `【类型】 ${w.type === 'both' ? '六级/考研' : (w.type === 'cet6' ? '六级' : '考研')}\n`;
+        txtContent += `【释义】 ${w.meanings.map(m=>m.def).join('；')}\n`;
+        if(w.usage) txtContent += `【用法】 ${w.usage}\n`;
+        if(w.ex) txtContent += `【例句】 ${w.ex}\n         ${w.cn}\n`;
+        if(w.tip) txtContent += `【助记】 ${w.tip.replace(/<[^>]+>/g, '')}\n`;
+        txtContent += `【我的笔记】\n${stat.notes}\n`;
+        txtContent += `------------------------------------------------\n\n`;
+      }
+      count++;
+    }
+  }
+
+  if (count === 0) return alert("你还没有记录任何笔记哦！");
+
+  let blob, filename;
+  if (format === 'md') {
+    blob = new Blob([mdContent], { type: 'text/markdown;charset=utf-8' });
+    filename = `单词笔记_${getTodayStr()}.md`;
+  } else {
+    blob = new Blob([txtContent], { type: 'text/plain;charset=utf-8' });
+    filename = `单词笔记_${getTodayStr()}.txt`;
+  }
+
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function markNewLearned(word) {
+  const now = Date.now();
+  progress.words[word] = {
+    ...progress.words[word], 
+    status: 'learning',
+    interval: 1,
+    nextReview: now + 24 * 60 * 60 * 1000,
+    ease: 2.5
+  };
+  progress.daily.learnedCount++;
+  saveProgress();
+  
+  currentIndex++;
+  renderContent();
+}
+
+function revealReview() {
+  isReviewRevealed = true;
+  renderContent();
+}
+
+function markReview(word, isRemembered) {
+  const stat = progress.words[word];
+  const now = Date.now();
+  
+  if (isRemembered) {
+    stat.ease = Math.min(2.5, stat.ease + 0.1);
+    stat.interval = Math.round(stat.interval * stat.ease);
+    stat.interval = Math.max(2, Math.min(365, stat.interval)); 
+    stat.nextReview = now + stat.interval * 24 * 60 * 60 * 1000;
+  } else {
+    stat.ease = Math.max(1.3, stat.ease - 0.2);
+    stat.interval = 1;
+    // 如果不记得，半天后再次复习强化
+    stat.nextReview = now + 12 * 60 * 60 * 1000; 
+  }
+  
+  saveProgress();
+  
+  currentIndex++;
+  isReviewRevealed = false;
+  renderContent();
+}
+
+function updateStats() {
+  const learnedCount = Object.keys(progress.words).length;
+  document.getElementById('statLearned').innerText = learnedCount;
+  
+  const now = Date.now();
+  const dueCount = WORDS.filter(w => {
+    const stat = progress.words[w.w];
+    return stat && stat.nextReview <= now;
+  }).length;
+  
+  document.getElementById('statDue').innerText = dueCount;
+  document.getElementById('dueBadge').innerText = dueCount;
+  
+  const remaining = Math.max(0, DAILY_LIMIT - progress.daily.learnedCount);
+  document.getElementById('statNew').innerText = remaining;
+}
+
+function resetAll() {
+  if(confirm("⚠️ 确定要清空所有学习进度和笔记吗？此操作不可恢复！")) {
+    localStorage.removeItem(STORAGE_KEY);
+    progress = loadProgress();
+    switchTab('today');
+  }
+}
+
+initDailyLists();
+renderContent();
+</script>
+</body>
+</html>
