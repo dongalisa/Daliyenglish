@@ -402,6 +402,7 @@ function getDueReviews(){
     if(info.mastered) continue;
     const d = daysBetween(info.date, today);
     // 连续忘记≥2次的单词：每天复习，直到连续两次"记得"
+    if(info.lastReview === today) continue; // 今日已复习过，不再显示
     const interval = (info.again >= 2) ? 1 : REVIEW_STEPS[Math.min(info.step, REVIEW_STEPS.length-1)];
     if(d >= interval) due.push(w);
   }
@@ -433,6 +434,7 @@ function markLearned(w){
 function reviewResult(word, remembered){
   const info = progress.learned[word];
   if(!info) return;
+  info.lastReview = todayStr(); // 今日已复习，今日列表中不再显示
   if(remembered){
     info.step += 1;
     info.again = 0;
